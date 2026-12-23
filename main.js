@@ -11,24 +11,24 @@
 const html = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');
 
-/** Persist theme across sessions */
-function applyTheme(theme) {
+const THEME_STORAGE_KEY = 'portfolio-theme-v2';
+
+/** Apply theme and optionally persist manual user choice */
+function applyTheme(theme, persist = false) {
   html.setAttribute('data-theme', theme);
-  localStorage.setItem('portfolio-theme', theme);
+  if (persist) {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }
 }
 
-// Initialize from localStorage or system preference
-const savedTheme = localStorage.getItem('portfolio-theme');
-if (savedTheme) {
-  applyTheme(savedTheme);
-} else {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(prefersDark ? 'dark' : 'light');
-}
+// Initialize: default to light theme unless user explicitly chose otherwise
+localStorage.removeItem('portfolio-theme');
+const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+applyTheme(savedTheme || 'light');
 
 themeToggle?.addEventListener('click', () => {
   const current = html.getAttribute('data-theme');
-  applyTheme(current === 'dark' ? 'light' : 'dark');
+  applyTheme(current === 'dark' ? 'light' : 'dark', true);
 });
 
 
