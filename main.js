@@ -165,18 +165,23 @@ document.querySelectorAll('.skill-category').forEach(cat => {
 });
 
 
-/* ── 7. CONTACT FORM ────────────────────────────────── */
+/* ── 7. CONTACT FORM (Web3Forms) ────────────────────── */
 const contactForm = document.getElementById('contact-form');
 const submitBtn = document.getElementById('form-submit-btn');
 const submitText = document.getElementById('submit-text');
 const formSuccess = document.getElementById('form-success');
+const formError = document.getElementById('form-error');
 
 contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  formSuccess?.classList.remove('show');
+  formError?.classList.remove('show');
+
   // Basic validation
   const name = document.getElementById('contact-name')?.value.trim();
   const email = document.getElementById('contact-email-field')?.value.trim();
+  const subject = document.getElementById('contact-subject')?.value.trim();
   const message = document.getElementById('contact-message')?.value.trim();
 
   if (!name || !email || !message) {
@@ -186,22 +191,40 @@ contactForm?.addEventListener('submit', async (e) => {
 
   if (!isValidEmail(email)) {
     document.getElementById('contact-email-field')?.focus();
+    shakeForm();
     return;
   }
 
-  // Simulate sending (replace with real API call / EmailJS / Formspree)
   setSubmitting(true);
 
-  await new Promise(resolve => setTimeout(resolve, 1400));
+  try {
+    const formData = new FormData(contactForm);
+    if (!subject) {
+      formData.set('subject', `Nouveau message de ${name} — Portfolio`);
+    }
 
-  setSubmitting(false);
-  formSuccess?.classList.add('show');
-  contactForm.reset();
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData,
+    });
 
-  // Hide success message after 5s
-  setTimeout(() => {
-    formSuccess?.classList.remove('show');
-  }, 5000);
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      formSuccess?.classList.add('show');
+      contactForm.reset();
+      setTimeout(() => {
+        formSuccess?.classList.remove('show');
+      }, 6000);
+    } else {
+      formError?.classList.add('show');
+    }
+  } catch {
+    formError?.classList.add('show');
+  } finally {
+    setSubmitting(false);
+  }
 });
 
 function isValidEmail(email) {

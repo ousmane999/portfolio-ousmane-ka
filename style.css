@@ -1581,19 +1581,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 13px 24px;
 }
 
-.form-success {
+.hidden-honeypot {
+  display: none !important;
+}
+
+.form-success,
+.form-error {
   display: none;
   align-items: center;
   gap: 8px;
   font-size: 0.87rem;
-  color: hsl(142, 60%, 46%);
-  background: hsla(142, 70%, 50%, 0.1);
-  border: 1px solid hsla(142, 70%, 50%, 0.25);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
 }
 
-.form-success.show {
+.form-success {
+  color: hsl(142, 60%, 42%);
+  background: hsla(142, 70%, 50%, 0.1);
+  border: 1px solid hsla(142, 70%, 50%, 0.25);
+}
+
+.form-error {
+  color: hsl(0, 72%, 52%);
+  background: hsla(0, 75%, 55%, 0.1);
+  border: 1px solid hsla(0, 75%, 55%, 0.25);
+}
+
+.form-success.show,
+.form-error.show {
   display: flex;
 }
 

@@ -727,7 +727,10 @@
           </div>
 
           <!-- Contact Form -->
-          <form class="contact-form reveal-right" id="contact-form" novalidate>
+          <form class="contact-form reveal-right" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="08d641ca-badf-457b-b337-c175550b7f79" />
+            <input type="hidden" name="from_name" value="Portfolio Ousmane Ka" />
+            <input type="checkbox" name="botcheck" class="hidden-honeypot" tabindex="-1" autocomplete="off" />
             <div class="form-group">
               <label class="form-label" for="contact-name">Votre nom</label>
               <input type="text" id="contact-name" name="name" class="form-input" placeholder="Marie Dupont" required autocomplete="name" />
@@ -750,6 +753,9 @@
             </button>
             <div class="form-success" id="form-success" aria-live="polite">
               <span>✓</span> Message envoyé ! Je vous réponds sous 24h.
+            </div>
+            <div class="form-error" id="form-error" aria-live="polite">
+              <span>✕</span> Échec de l'envoi. Réessayez ou écrivez-moi directement par email.
             </div>
           </form>
         </div>

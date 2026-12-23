@@ -108,7 +108,7 @@ Pour rendre le formulaire réellement fonctionnel, intègre **Formspree** ou **E
 | Barres de compétences animées | ✅ |
 | Effet de frappe sur le nom (hero) | ✅ |
 | Parallaxe souris sur les cartes flottantes | ✅ |
-| Formulaire de contact avec validation | ✅ (simulation) |
+| Formulaire de contact fonctionnel (Web3Forms) | ✅ |
 | Lazy loading des images | ✅ |
 | SEO de base (meta, titres sémantiques) | ✅ |
 | Responsive (mobile, tablette, desktop) | ✅ |
