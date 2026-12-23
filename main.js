@@ -250,31 +250,7 @@ if ('loading' in HTMLImageElement.prototype) {
 }
 
 
-/* ── 9. FLOATING CARDS parallax on mousemove ────────── */
-const heroSection = document.getElementById('hero');
-const card1 = document.querySelector('.card-1');
-const card2 = document.querySelector('.card-2');
-
-heroSection?.addEventListener('mousemove', (e) => {
-  const rect = heroSection.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
-  const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-  if (card1) {
-    card1.style.transform = `translate(${x * 12}px, ${y * 8}px)`;
-  }
-  if (card2) {
-    card2.style.transform = `translate(${x * -12}px, ${y * -8}px)`;
-  }
-});
-
-heroSection?.addEventListener('mouseleave', () => {
-  if (card1) card1.style.transform = '';
-  if (card2) card2.style.transform = '';
-});
-
-
-/* ── 10. TYPING EFFECT for hero name ────────────────── */
+/* ── 9. TYPING EFFECT for hero name ─────────────────── */
 const heroName = document.querySelector('.hero-name');
 if (heroName) {
   const text = heroName.textContent ?? '';
