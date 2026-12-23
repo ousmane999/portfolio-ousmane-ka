@@ -1523,6 +1523,79 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--text-primary);
 }
 
+/* QR Code Card */
+.qr-card {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qr-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.qr-card-img {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.qr-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qr-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.qr-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.qr-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.qr-card-download {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.qr-card-download:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
 /* Contact Form */
 .contact-form {
   background: var(--bg-card);
