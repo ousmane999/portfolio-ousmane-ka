@@ -31,8 +31,9 @@ portfolio-ousmane-ka/
 ├── style.css             # Design system + thème clair/sombre + responsive
 ├── main.js               # Interactions : animations, formulaire, thème...
 ├── hero_avatar.jpg       # Avatar hero section
-├── project_taskflow.jpg  # Mockup projet TaskFlow
-├── project_ecotrack.jpg  # Mockup projet EcoTrack
+├── project_benn.jpg      # Aperçu live de benn.sn
+├── project_lfs.jpg       # Aperçu live de lafrancosenegalaise.com
+├── cv.pdf                # CV téléchargeable
 └── README.md             # Ce fichier
 ```
 
@@ -113,14 +114,10 @@ Pour rendre le formulaire réellement fonctionnel, intègre **Formspree** ou **E
 | Responsive (mobile, tablette, desktop) | ✅ |
 | Prêt pour Vercel / Netlify | ✅ |
 
-## 📝 Sections à compléter
+## 🌐 Projets en production mis en avant
 
-- [ ] Remplace les liens GitHub/démo des projets persos par les vraies URLs
-- [ ] Remplace les projets persos (TaskFlow, EcoTrack) par tes vrais projets
-- [ ] Ajoute ta photo dans `hero_avatar.jpg`
-- [ ] Mets ton email réel dans les liens contact et footer
-- [ ] Configure le formulaire de contact (Formspree ou EmailJS)
-- [ ] Ajoute ton CV en PDF → lien "Télécharger mon CV"
+- **benn.sn** ([https://benn.sn](https://benn.sn)) — Première agence de communication phygitale au Sénégal (Astro 7, Tailwind CSS 4, TypeScript, SEO/GEO)
+- **La Franco-Sénégalaise** ([https://lafrancosenegalaise.com](https://lafrancosenegalaise.com)) — Portail institutionnel de la maison mère et de son écosystème (Astro 7, Tailwind CSS 4, Vercel Functions, Brevo, Turnstile)
 
 ---
 
